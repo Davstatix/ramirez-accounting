@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 
-
-
 export const metadata: Metadata = {
-  title: 'Ramirez Accounting - Professional Bookkeeping Services',
-  description: 'Expert bookkeeping services for small businesses. Monthly bookkeeping, reconciliations, financial statements, and more.',
+  title: 'Gemelo Accounting | Small Business Bookkeeping in New York',
+  icons: { icon: '/gemelo/logo.svg' },
+  description:
+    'Expert bookkeeping services for small businesses. Monthly bookkeeping, reconciliations, financial statements, and more.',
 }
 
 export default function RootLayout({
@@ -16,11 +16,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="site-body">
+      <body id="top">
         {children}
         <Analytics />
       </body>
     </html>
   )
 }
-

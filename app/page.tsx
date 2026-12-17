@@ -1,37 +1,380 @@
-import ArrowIcon from '@/components/ArrowIcon'
+'use client'
 import Image from 'next/image'
+import { useEffect, useState } from 'react'
 import ContactForm from '@/components/ContactForm'
+const plans = [
+  [
+    'Starter',
+    175,
+    50,
+    '1 bank account',
+    'Profit and loss statement',
+    'Email support',
+  ],
+  [
+    'Growth',
+    325,
+    150,
+    'Up to 3 bank or credit card accounts',
+    'Profit and loss statement and balance sheet',
+    'Quarterly financial review',
+  ],
+  [
+    'Professional',
+    550,
+    300,
+    'Up to 5 bank or credit card accounts',
+    'Monthly reports and financial review',
+    'Year-end bookkeeping close',
+  ],
+] as const
+export default function Page() {
+  const [plan, setPlan] = useState({ name: '' })
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    const close = (e: MouseEvent) => {
+      if (!(e.target instanceof Element && e.target.closest('#menu')))
+        setOpen(false)
+    }
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('click', close)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('click', close)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [])
+  return (
+    <>
+      <header>
+        <div className="wrap bar">
+          <a className="brand" href="#top">
+            <Image
+              unoptimized
+              width={48}
+              height={42}
+              src="/gemelo/logo.svg"
+              alt=""
+            />
+            <span>
+              Gemelo<small>Accounting</small>
+            </span>
+          </a>
+          <nav id="links" className={open ? 'open' : ''}>
+            <a href="#services">Services</a>
+            <a href="#about">About us</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQs</a>
+          </nav>
+          <a className="btn" href="#contact">
+            Get a quote
+          </a>
+          <button
+            id="menu"
+            aria-controls="links"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+            aria-label="Menu"
+          ></button>
+        </div>
+      </header>
+      <main>
+        <div className="hero">
+          <div className="wrap">
+            <div className="label">New York · Small business bookkeeping</div>
+            <h1>
+              Your books,
+              <br />
+              <i>in good hands.</i>
+            </h1>
+            <p>
+              Know what you earned, where the money went, and what’s left. David
+              and Johan handle your books each month and answer your questions
+              directly.
+            </p>
+            <div className="row">
+              <a className="btn" href="#contact">
+                Get a quote
+              </a>
+              <a href="#pricing">Plans from $175/month</a>
+            </div>
+          </div>
+        </div>
+        <section id="services">
+          <div className="wrap">
+            <div className="label">Our services</div>
+            <h2>What we take off your plate</h2>
+            <div className="grid">
+              <article>
+                <svg viewBox="0 0 32 32">
+                  <path d="M7 3h20v26H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm-3 23q0-3 3-3h20M10 3v20m5-14h7m-7 5h5" />
+                </svg>
+                <h3>Monthly bookkeeping</h3>
+                <p>
+                  We sort each sale, purchase, and payment into the right
+                  category so you can see where your money goes.
+                </p>
+              </article>
+              <article>
+                <svg viewBox="0 0 32 32">
+                  <path d="M2 11 16 3l14 8H2Zm5 4v9m6-9v9m6-9v3m6-3v2M3 28h13" />
+                  <circle cx="24" cy="24" r="6.5" />
+                  <path d="m21 24 2 2 4-4" />
+                </svg>
+                <h3>Account reconciliation</h3>
+                <p>
+                  We match your books to bank and credit card statements and
+                  track down missing or duplicate entries.
+                </p>
+              </article>
+              <article>
+                <svg viewBox="0 0 32 32">
+                  <path d="M5 2h15l7 7v21H5zM20 2v8h7M11 24v-5m5 5V14m5 10v-8" />
+                </svg>
+                <h3>Financial reporting</h3>
+                <p>
+                  See what you earned, what you spent, and what you kept. We’ll
+                  walk you through questions about your reports.
+                </p>
+              </article>
+              <article>
+                <svg viewBox="0 0 32 32">
+                  <path d="M3 8h10l3 4h13v16H3zM8 8V4h19v8m-16 8 4 4 7-8" />
+                </svg>
+                <h3>Catch-up & cleanup</h3>
+                <p>
+                  Behind by a few months or more? We review past statements,
+                  correct errors, and bring your records up to date.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section id="example">
+          <div className="wrap split">
+            <div>
+              <div className="label">A sample month</div>
+              <h2>Did a busier month actually pay off?</h2>
+              <p>
+                Imagine your shop sold $4,000 more in October. Your profit rose
+                by $1,500. Where did the rest go?
+              </p>
+              <p>
+                In this example, supplies cost $2,000 more and other expenses
+                rose by $500. You can see what changed before you set next
+                month’s prices.
+              </p>
+              <a className="inline" href="#pricing">
+                Compare monthly plans
+              </a>
+            </div>
+            <div className="report">
+              <table>
+                <caption>Sample profit and loss statement</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Shop example</th>
+                    <th scope="col">Sept</th>
+                    <th scope="col">Oct</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Sales</th>
+                    <td>$20,000</td>
+                    <td>$24,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Supplies</th>
+                    <td>$7,000</td>
+                    <td>$9,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rent</th>
+                    <td>$3,000</td>
+                    <td>$3,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Other expenses</th>
+                    <td>$5,000</td>
+                    <td>$5,500</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Net profit</th>
+                    <td>$5,000</td>
+                    <td>$6,500</td>
+                  </tr>
+                </tbody>
+              </table>
+              <small>Illustrative figures only. No client data.</small>
+            </div>
+          </div>
+        </section>
+        <section id="about">
+          <div className="wrap split">
+            <div>
+              <div className="label">About Gemelo</div>
+              <h2>Meet the brothers behind your books.</h2>
+              <p>
+                Gemelo means twin in Spanish. We’re David and Johan Ramirez,
+                twin brothers based in New York. When you reach out with a
+                question, you’ll talk to the people working on your books.
+              </p>
+              <a className="inline" href="#contact">
+                Ask David and Johan a question
+              </a>
+            </div>
+            <div className="team">
+              <div className="bio">
+                <Image
+                  unoptimized
+                  width={450}
+                  height={450}
+                  src="/gemelo/david.jpg"
+                  alt="David Ramirez"
+                  loading="lazy"
+                />
+                <h3>David Ramirez</h3>
+                <strong>Co-founder &amp; Bookkeeper</strong>
+                <p>
+                  David draws on his software engineering background to simplify
+                  how you share records and keep transactions organized.
+                </p>
+              </div>
+              <div className="bio">
+                <Image
+                  unoptimized
+                  width={450}
+                  height={450}
+                  src="/gemelo/johan.jpg"
+                  alt="Johan Ramirez"
+                  loading="lazy"
+                />
+                <h3>Johan Ramirez</h3>
+                <strong>Co-founder &amp; Accountant</strong>
+                <p>
+                  Johan holds a bachelor’s degree in accounting. He draws on his
+                  bookkeeping and financial management experience to explain
+                  changes in your income and expenses.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="pricing">
+          <div className="wrap">
+            <div className="label">Pricing</div>
+            <h2>Monthly bookkeeping plans</h2>
+            <p className="intro">
+              Start with the number of transactions across your accounts each
+              month. Unsure of the count?{' '}
+              <a href="#contact">We’ll help you choose.</a>
+            </p>
+            <div className="plans">
+              {plans.map(([name, price, count, ...features]) => (
+                <div className="plan" key={name}>
+                  <h3>{name}</h3>
+                  <div className="price">
+                    ${price} <span>/ month</span>
+                  </div>
+                  <ul>
+                    <li>Up to {count} transactions per month</li>
+                    {features.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <a
+                    className="btn"
+                    href="#contact"
+                    onClick={() => setPlan({ name })}
+                  >
+                    Ask about {name}
+                  </a>
+                </div>
+              ))}
+            </div>
+            <p className="note">
+              We confirm your fee before work begins. Cleanup, extra accounts,
+              and higher transaction volumes are priced separately.
+            </p>
+          </div>
+        </section>
+        <section id="faq">
+          <div className="wrap split">
+            <div>
+              <div className="label">FAQs</div>
+              <h2>Common questions</h2>
+            </div>
+            <div>
+              <details>
+                <summary>Which plan fits my business?</summary>
+                <p>
+                  Count the transactions on a typical month’s bank and credit
+                  card statements. For example, if you have 90 transactions
+                  across two accounts, Growth covers both. If you’re unsure,
+                  tell us roughly how busy a typical month is.
+                </p>
+              </details>
+              <details>
+                <summary>Can I start if my books are behind?</summary>
+                <p>
+                  Yes. Tell us the last month your accounts were reconciled.
+                  We’ll assess the work and quote the cleanup separately before
+                  starting monthly bookkeeping.
+                </p>
+              </details>
+              <details>
+                <summary>Do plans include payroll or tax filings?</summary>
+                <p>
+                  No. Monthly plans cover bookkeeping and reporting. Payroll
+                  processing, tax returns, and other regulatory filings are
+                  outside the plans.
+                </p>
+              </details>
+              <details>
+                <summary>What do you need to get started?</summary>
+                <p>
+                  Tell us what your business does, how many accounts you use,
+                  and where you need help. Keep passwords, account numbers, and
+                  financial documents out of your first message.
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
 
-const services = [
-  ['01', 'Monthly bookkeeping', 'Transaction categorization and organized records, kept current month after month.'],
-  ['02', 'Account reconciliation', 'Bank and credit card accounts reconciled so your records reflect what actually happened.'],
-  ['03', 'Financial reporting', 'Clear profit and loss statements and balance sheets to help you understand your business.'],
-  ['04', 'Catch-up & cleanup', 'Behind on your books? We help untangle past records and put a practical system in place.'],
-]
-export default function Home() {
-  return <main className="accounting-site">
-    <a href="#main-content" className="skip-link">Skip to content</a>
-    <header className="site-header"><a href="#" className="wordmark" aria-label="Ramirez Accounting home"><span className="brand-mark">R<span>.</span></span><span>RAMIREZ<small>ACCOUNTING</small></span></a><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#about">About</a><a href="#pricing">Pricing</a></nav><a className="button button-small" href="#contact">Get in touch <span aria-hidden="true"><ArrowIcon /></span></a></header>
-    <section className="hero section-wrap" id="main-content"><div className="hero-copy"><p className="eyebrow">NEW YORK · SMALL BUSINESS BOOKKEEPING</p><h1>Good books.<br/>A clearer picture.<br/><em>More peace of mind.</em></h1><p className="intro">You have a business to run. We keep your books organized, your numbers understandable, and one more thing off your plate.</p><a href="#contact" className="button">Tell us about your business <span aria-hidden="true"><ArrowIcon /></span></a><p className="hero-note">Family-run. Clear monthly pricing. Personal service.</p></div><div className="hero-art" aria-label="Our approach: organized books, clear reports, personal attention"><span className="art-top">A LITTLE ORDER GOES A LONG WAY.</span><div className="ledger"><div className="ledger-heading"><span>THE BIG PICTURE</span><span>RA / 01</span></div><h2>Know where<br/>you stand.</h2><div className="ledger-row"><span>Organized books</span><span>01</span></div><div className="ledger-row"><span>Clear reports</span><span>02</span></div><div className="ledger-row"><span>Personal attention</span><span>03</span></div><div className="ledger-foot">Less guesswork.<br/>More understanding.<span aria-hidden="true"><ArrowIcon /></span></div></div><span className="art-bottom">RAMIREZ ACCOUNTING / NEW YORK</span></div></section>
-    <section id="services" className="services section-wrap"><div className="section-intro"><p className="eyebrow">01 / WHAT WE DO</p><h2>The details handled.<br/>The bigger picture, clearer.</h2><p>Practical bookkeeping support for freelancers, small businesses, and growing teams.</p></div><div className="service-list">{services.map(([n,title,description])=><article key={n}><span className="service-number">{n}</span><div><h3>{title}</h3><p>{description}</p></div><span className="service-arrow" aria-hidden="true"><ArrowIcon /></span></article>)}<p className="service-caption">Consistent records, reconciled accounts, and reports you can actually use.</p></div></section>
-    <section id="about" className="about"><div className="section-wrap">
-      <div className="team-heading"><p className="eyebrow">02 / THE PEOPLE BEHIND YOUR BOOKS</p><h2>Two brothers.<br/><em>A personal commitment to your business.</em></h2><p>We’re David and Johan Ramirez. We bring our backgrounds in bookkeeping, accounting, and technology to the everyday work of keeping your business organized.</p></div>
-      <div className="team-grid">
-        <article className="team-member"><div className="portrait"><Image src="/images/david-headshot.jpeg" alt="David Ramirez, founder and bookkeeper" width={700} height={800} sizes="(max-width: 680px) 100vw, 50vw"/></div><div className="team-bio"><h3>David Ramirez</h3><p className="team-role">Founder &amp; Bookkeeper</p><p>David combines bookkeeping experience with a background in software engineering. He brings an analytical approach to organizing records, improving workflows, and making the details easier to manage.</p></div></article>
-        <article className="team-member"><div className="portrait"><Image src="/images/johan-headshot.JPEG" alt="Johan Ramirez, co-founder and accountant" width={700} height={800} sizes="(max-width: 680px) 100vw, 50vw"/></div><div className="team-bio"><h3>Johan Ramirez</h3><p className="team-role">Co-Founder &amp; Accountant</p><p>Johan holds a BS in Accounting and brings experience in financial management and bookkeeping. His focus is on careful records, financial analysis, and helping business owners understand their numbers.</p></div></article>
-      </div><a href="#contact" className="text-link">Tell us what your business needs <span aria-hidden="true"><ArrowIcon /></span></a>
-    </div></section>
-    <section className="value-section section-wrap" aria-labelledby="value-heading"><div className="section-intro"><p className="eyebrow">WHAT YOUR MONTHLY FEE COVERS</p><h2 id="value-heading">More than a set<br/><em>of finished books.</em></h2></div><div className="value-grid">
-      <article><span>01 / LESS ADMIN</span><h3>A routine you can rely on.</h3><p>Transactions categorized and accounts reconciled each month, so bookkeeping doesn’t keep slipping down your to-do list.</p></article>
-      <article><span>02 / MORE CLARITY</span><h3>Know what the numbers mean.</h3><p>See your income, expenses, and results in clear monthly reports. Ask questions when something needs explaining.</p></article>
-      <article><span>03 / NO GUESSWORK</span><h3>A clear scope from the start.</h3><p>We confirm the work and monthly fee before getting started. Cleanup or extra volume is discussed separately, so you know what you’re paying for.</p></article>
-    </div></section>
-    <section id="pricing" className="pricing section-wrap"><div className="pricing-heading"><div><p className="eyebrow">03 / SIMPLE MONTHLY PRICING</p><h2>Support that fits<br/><em>where you are.</em></h2></div><p>Start with your business needs.<br/>We’ll help you find the right fit by email.</p></div><div className="price-grid">{[
-      {name:'Starter',price:'175',description:'For freelancers and smaller businesses.',items:['Up to 50 transactions per month','1 bank account reconciled','Monthly profit & loss statement','Email support']},
-      {name:'Growth',price:'325',description:'For businesses with more moving parts.',items:['Up to 150 transactions per month','Up to 3 bank or credit card accounts','Monthly profit & loss and balance sheet','Quarterly financial review']},
-      {name:'Professional',price:'550',description:'For established businesses and teams.',items:['Up to 300 transactions per month','Up to 5 bank or credit card accounts','Monthly reports and financial review','Year-end bookkeeping close']}
-    ].map(plan=><article key={plan.name} className="price-card"><h3>{plan.name}</h3><p>{plan.description}</p><div className="price">${plan.price}<span>/ month</span></div><ul>{plan.items.map(item=><li key={item}>{item}</li>)}</ul><a className="plan-link" href="#contact">Ask about {plan.name.toLowerCase()} <span aria-hidden="true"><ArrowIcon /></span></a></article>)}</div><p className="pricing-note">Monthly plans cover the bookkeeping services listed above. Cleanup work, additional accounts, and higher transaction volumes are quoted separately. Payroll processing and regulatory filings are outside the scope of these plans.</p></section>
-    <section id="contact" className="contact"><div className="section-wrap contact-grid"><div><p className="eyebrow">04 / GET IN TOUCH</p><h2>Let’s get your<br/>books in order.</h2><p>Tell us a little about your business and the help you’re looking for. Your message goes directly to our inbox, and we’ll follow up by email.</p><a className="contact-email" href="mailto:david@ramirezaccountingny.com">david@ramirezaccountingny.com <ArrowIcon /></a><a className="contact-phone" href="tel:+15165953637">(516) 595-3637</a><p className="contact-note">Please leave account numbers, passwords, and sensitive financial documents out of this form.</p></div><ContactForm/></div></section>
-    <footer className="section-wrap site-footer"><a href="#" className="footer-brand">Ramirez Accounting<span>Bookkeeping with a personal touch.</span></a><div><p>© {new Date().getFullYear()} Ramirez Accounting</p><div className="legal-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a></div></div></footer>
-  </main>
+        <section id="contact">
+          <div className="wrap split">
+            <div>
+              <div className="label">Get in touch</div>
+              <h2>Get a bookkeeping quote.</h2>
+              <p>
+                A sentence or two is enough. David or Johan will reply by email
+                with any questions and help you choose a plan. You’ll know the
+                scope and price before you commit.
+              </p>
+              <a href="tel:+15165953637">(516) 595-3637</a>
+              <a href="mailto:david@ramirezaccountingny.com">
+                david@ramirezaccountingny.com
+              </a>
+            </div>
+            <ContactForm plan={plan} />
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div className="wrap">
+          <small>© 2026 Gemelo Accounting</small>
+          <div className="legal">
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Use</a>
+            <a href="/disclaimer">Disclaimer</a>
+          </div>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </footer>
+    </>
+  )
 }
